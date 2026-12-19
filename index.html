@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الترفيه المبتكر | تأجير النطيطات والألعاب الهوائية وآلات الأكل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f8fc;
+      --card: #ffffff;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent: #f97316;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok: #16a34a;
+      --warn: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.2);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #fff;
+      padding: 4px;
+      display: none;
+    }
+    .brand h1 { margin: 0; font-size: 1.45rem; font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: 0.9rem; opacity: 0.95; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-cart { background: var(--accent); color: #fff; }
+    .btn-admin { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: #fee2e2; color: var(--warn); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    input, select, textarea {
+      font-family: 'Cairo', sans-serif;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    input[type="color"] {
+      padding: 4px;
+      height: 44px;
+      width: 100%;
+      cursor: pointer;
+    }
+    input.search { flex: 1; min-width: 220px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: var(--primary-dark);
+    }
+    .status-ok { color: var(--ok); font-weight: 700; font-size: 0.85rem; }
+    .status-no { color: var(--warn); font-weight: 700; font-size: 0.85rem; }
+    .price { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); }
+    .drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .drawer.open { display: flex; }
+    .panel {
+      width: min(440px, 100%);
+      background: #fff;
+      height: 100%;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .admin-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .color-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: right; }
+    .row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      gap: 8px;
+    }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top-bar">
+      <div class="brand">
+        <img id="storeLogo" class="logo-img" alt="شعار المتجر" />
+        <div>
+          <h1 id="storeName">الترفيه المبتكر</h1>
+          <p id="storeBanner">تأجير يومي للنطيطات والألعاب الهوائية وآلات الأكل — الرياض</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn-cart" onclick="toggleCart(true)">سلة الحجز (<span id="cartCount">0</span>)</button>
+        <button class="btn-admin" onclick="openAdmin()">لوحة المدير</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="controls">
+      <input class="search" id="searchInput" type="text" placeholder="ابحث عن نطيطة، لعبة مائية، أو آلة أكل..." oninput="renderProducts()" />
+      <select id="categoryFilter" onchange="renderProducts()">
+        <option value="الكل">كل الأقسام</option>
+        <option value="نطيطات جافة">نطيطات جافة</option>
+        <option value="ألعاب مائية">ألعاب مائية</option>
+        <option value="ألعاب تحدي">ألعاب تحدي</option>
+        <option value="آلات أكل">آلات أكل</option>
+        <option value="باقات مدارس">باقات مدارس</option>
+      </select>
+    </div>
+
+    <section class="grid" id="productsGrid"></section>
+
+    <section class="admin-box" id="adminSection" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="margin:0;">لوحة تحكم المدير الكاملة</h2>
+        <button class="btn-outline" onclick="closeAdmin()">إغلاق اللوحة</button>
+      </div>
+
+      <h3>إعدادات الهوية والألوان والواتساب</h3>
+      <div class="form-grid">
+        <input id="cfgName" placeholder="اسم المتجر" />
+        <input id="cfgBanner" placeholder="العبارة الترحيبية" />
+        <input id="cfgWhatsapp" placeholder="رقم الواتساب (مثال: 966500000000)" />
+        <input id="cfgPin" placeholder="رمز PIN الجديد" />
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px;">رفع شعار من الجهاز</label>
+          <input id="cfgLogoFile" type="file" accept="image/*" onchange="handleLogoUpload(event)" />
+        </div>
+        <div>
+          <label style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:4px;">أو رابط صورة الشعار</label>
+          <input id="cfgLogoUrl" placeholder="https://..." />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="color-field">
+          <label for="cfgPrimary">اللون الأساسي</label>
+          <input id="cfgPrimary" type="color" />
+        </div>
+        <div class="color-field">
+          <label for="cfgPrimaryDark">الدرجة الداكنة</label>
+          <input id="cfgPrimaryDark" type="color" />
+        </div>
+        <div class="color-field">
+          <label for="cfgAccent">لون التمييز (الأزرار)</label>
+          <input id="cfgAccent" type="color" />
+        </div>
+        <div class="color-field">
+          <label for="cfgBg">لون خلفية الصفحة</label>
+          <input id="cfgBg" type="color" />
+        </div>
+        <div class="color-field">
+          <label for="cfgCard">لون البطاقات</label>
+          <input id="cfgCard" type="color" />
+        </div>
+        <div class="color-field">
+          <label for="cfgText">لون النصوص</label>
+          <input id="cfgText" type="color" />
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <button class="btn-primary" onclick="saveSettings()">حفظ الإعدادات والألوان</button>
+        <button class="btn-outline" onclick="removeLogo()">إزالة الشعار</button>
+        <button class="btn-outline" onclick="resetColors()">استعادة الألوان الافتراضية</button>
+        <button class="btn-outline" onclick="exportBackup()">تصدير نسخة احتياطية (JSON)</button>
+        <label class="btn-outline" style="padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700;">
+          استيراد نسخة احتياطية
+          <input type="file" accept="application/json" style="display:none;" onchange="importBackup(event)" />
+        </label>
+      </div>
+
+      <h3 style="margin-top:24px;">إضافة منتج جديد</h3>
+      <div class="form-grid">
+        <input id="pName" placeholder="اسم المنتج (مثال: نطيطة الغابة)" />
+        <select id="pCat">
+          <option>نطيطات جافة</option>
+          <option>ألعاب مائية</option>
+          <option>ألعاب تحدي</option>
+          <option>آلات أكل</option>
+          <option>باقات مدارس</option>
+        </select>
+        <input id="pPrice" type="number" placeholder="السعر اليومي (ر.س)" />
+        <input id="pDesc" placeholder="وصف مختصر" />
+      </div>
+      <button class="btn-primary" onclick="addProduct()">إضافة المنتج</button>
+
+      <h3 style="margin-top:24px;">الحجوزات الواردة</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>العميل</th>
+              <th>الجوال</th>
+              <th>التاريخ</th>
+              <th>الإجمالي</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer" id="cartDrawer" onclick="if(event.target===this) toggleCart(false)">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0;">سلة الحجوزات</h2>
+        <button class="btn-outline" onclick="toggleCart(false)">إغلاق</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="font-weight:800; font-size:1.1rem;">الإجمالي: <span id="cartTotal">0</span> ر.س</div>
+      <input id="custName" placeholder="اسم العميل" />
+      <input id="custPhone" placeholder="رقم الجوال" />
+      <input id="custDate" type="date" />
+      <button class="btn-cart" onclick="submitBooking(true)">تأكيد وإرسال الطلب عبر واتساب</button>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SETTINGS = {
+      name: 'الترفيه المبتكر',
+      banner: 'تأجير يومي للنطيطات والألعاب الهوائية وآلات الأكل — الرياض',
+      whatsapp: '966500000000',
+      pin: '1234',
+      logo: '',
+      primary: '#0284c7',
+      primaryDark: '#0369a1',
+      accent: '#f97316',
+      bg: '#f4f8fc',
+      card: '#ffffff',
+      text: '#0f172a'
+    };
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: 'نطيطة الغابة', category: 'نطيطات جافة', price: 450, available: true, desc: 'مناسبة للأطفال والفعاليات العائلية.' },
+      { id: 2, name: 'زحليقة الأخطبوط المائية', category: 'ألعاب مائية', price: 650, available: true, desc: 'مسبح هوائي مع زحليقة مائية آمنة.' },
+      { id: 3, name: 'لعبة الثور / التحدي', category: 'ألعاب تحدي', price: 850, available: true, desc: 'حماس وتنافس للفعاليات والمخيمات.' },
+      { id: 4, name: 'آلة فشار وغزل بنات', category: 'آلات أكل', price: 250, available: true, desc: 'جاهزة للتشغيل اليومي مع مستلزمات البداية.' },
+      { id: 5, name: 'باقة اليوم المدرسي', category: 'باقات مدارس', price: 1400, available: true, desc: 'نطيطة + لعبة تحدي + آلة ضيافة.' }
+    ];
+
+    const state = {
+      products: JSON.parse(localStorage.getItem('ie_products') || 'null') || DEFAULT_PRODUCTS,
+      bookings: JSON.parse(localStorage.getItem('ie_bookings') || '[]'),
+      settings: { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem('ie_settings') || 'null') || {}) },
+      cart: [],
+      adminUnlocked: false
+    };
+
+    function persist() {
+      localStorage.setItem('ie_products', JSON.stringify(state.products));
+      localStorage.setItem('ie_bookings', JSON.stringify(state.bookings));
+      localStorage.setItem('ie_settings', JSON.stringify(state.settings));
+    }
+
+    function applySettingsUI() {
+      const s = state.settings;
+      document.title = `${s.name} | تأجير النطيطات والألعاب الهوائية وآلات الأكل`;
+      document.getElementById('storeName').textContent = s.name;
+      document.getElementById('storeBanner').textContent = s.banner;
+
+      const root = document.documentElement.style;
+      root.setProperty('--primary', s.primary);
+      root.setProperty('--primary-dark', s.primaryDark);
+      root.setProperty('--accent', s.accent);
+      root.setProperty('--bg', s.bg);
+      root.setProperty('--card', s.card);
+      root.setProperty('--text', s.text);
+
+      const logoEl = document.getElementById('storeLogo');
+      if (s.logo) {
+        logoEl.src = s.logo;
+        logoEl.style.display = 'block';
+      } else {
+        logoEl.removeAttribute('src');
+        logoEl.style.display = 'none';
+      }
+
+      document.getElementById('cfgName').value = s.name;
+      document.getElementById('cfgBanner').value = s.banner;
+      document.getElementById('cfgWhatsapp').value = s.whatsapp;
+      document.getElementById('cfgPin').value = s.pin;
+      document.getElementById('cfgLogoUrl').value = s.logo.startsWith('data:') ? '' : s.logo;
+      document.getElementById('cfgPrimary').value = s.primary;
+      document.getElementById('cfgPrimaryDark').value = s.primaryDark;
+      document.getElementById('cfgAccent').value = s.accent;
+      document.getElementById('cfgBg').value = s.bg;
+      document.getElementById('cfgCard').value = s.card;
+      document.getElementById('cfgText').value = s.text;
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.settings.logo = reader.result;
+        persist();
+        applySettingsUI();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeLogo() {
+      state.settings.logo = '';
+      document.getElementById('cfgLogoFile').value = '';
+      persist();
+      applySettingsUI();
+    }
+
+    function resetColors() {
+      state.settings.primary = DEFAULT_SETTINGS.primary;
+      state.settings.primaryDark = DEFAULT_SETTINGS.primaryDark;
+      state.settings.accent = DEFAULT_SETTINGS.accent;
+      state.settings.bg = DEFAULT_SETTINGS.bg;
+      state.settings.card = DEFAULT_SETTINGS.card;
+      state.settings.text = DEFAULT_SETTINGS.text;
+      persist();
+      applySettingsUI();
+    }
+
+    function saveSettings() {
+      const logoUrl = document.getElementById('cfgLogoUrl').value.trim();
+      state.settings.name = document.getElementById('cfgName').value.trim() || DEFAULT_SETTINGS.name;
+      state.settings.banner = document.getElementById('cfgBanner').value.trim() || DEFAULT_SETTINGS.banner;
+      state.settings.whatsapp = document.getElementById('cfgWhatsapp').value.trim() || DEFAULT_SETTINGS.whatsapp;
+      state.settings.pin = document.getElementById('cfgPin').value.trim() || DEFAULT_SETTINGS.pin;
+      if (logoUrl) state.settings.logo = logoUrl;
+
+      state.settings.primary = document.getElementById('cfgPrimary').value;
+      state.settings.primaryDark = document.getElementById('cfgPrimaryDark').value;
+      state.settings.accent = document.getElementById('cfgAccent').value;
+      state.settings.bg = document.getElementById('cfgBg').value;
+      state.settings.card = document.getElementById('cfgCard').value;
+      state.settings.text = document.getElementById('cfgText').value;
+
+      persist();
+      applySettingsUI();
+      alert('تم حفظ إعدادات المتجر والألوان والشعار.');
+    }
+
+    function exportBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        settings: state.settings,
+        products: state.products,
+        bookings: state.bookings
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'innovative-store-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.settings) state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+          if (Array.isArray(data.products)) state.products = data.products;
+          if (Array.isArray(data.bookings)) state.bookings = data.bookings;
+          persist();
+          applySettingsUI();
+          renderProducts();
+          renderBookings();
+          alert('تم استيراد النسخة الاحتياطية بنجاح.');
+        } catch {
+          alert('ملف النسخة الاحتياطية غير صالح.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderProducts() {
+      const q = document.getElementById('searchInput').value.trim();
+      const cat = document.getElementById('categoryFilter').value;
+      const grid = document.getElementById('productsGrid');
+      const list = state.products.filter(p =>
+        (cat === 'الكل' || p.category === cat) &&
+        (!q || p.name.includes(q) || p.desc.includes(q))
+      );
+
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div>
+            <span class="badge">${p.category}</span>
+            <h3 style="margin:8px 0 4px;">${p.name}</h3>
+            <p style="margin:0; color:var(--muted); font-size:0.9rem;">${p.desc}</p>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span class="price">${p.price} ر.س / يوم</span>
+              <span class="${p.available ? 'status-ok' : 'status-no'}">${p.available ? 'متاح' : 'غير متاح'}</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-primary" style="flex:1;" ${!p.available ? 'disabled' : ''} onclick="addToCart(${p.id})">إضافة للحجز</button>
+              ${state.adminUnlocked ? `
+                <button class="btn-outline" onclick="editProduct(${p.id})">تعديل</button>
+                <button class="btn-outline" onclick="toggleAvail(${p.id})">التوفر</button>
+                <button class="btn-danger" onclick="deleteProduct(${p.id})">حذف</button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editProduct(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const name = prompt('اسم المنتج:', p.name);
+      if (name === null) return;
+      const priceInput = prompt('السعر اليومي (ر.س):', p.price);
+      if (priceInput === null) return;
+      const price = Number(priceInput);
+      const desc = prompt('الوصف:', p.desc);
+      if (desc === null) return;
+
+      p.name = name.trim() || p.name;
+      if (!Number.isNaN(price) && price > 0) p.price = price;
+      p.desc = desc.trim() || p.desc;
+      persist();
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+      const existing = state.cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      renderCart();
+      toggleCart(true);
+    }
+
+    function renderCart() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      const total = state.cart.reduce((s, i) => s + i.qty * i.price, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = total;
+      document.getElementById('cartItems').innerHTML = state.cart.length
+        ? state.cart.map(i => `
+            <div class="row-item">
+              <div><strong>${i.name}</strong><br><small>${i.qty} × ${i.price} ر.س</small></div>
+              <button class="btn-danger" onclick="removeFromCart(${i.id})">إزالة</button>
+            </div>
+          `).join('')
+        : '<p style="color:var(--muted);">السلة فارغة حالياً.</p>';
+    }
+
+    function removeFromCart(id) {
+      state.cart = state.cart.filter(i => i.id !== id);
+      renderCart();
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cartDrawer').classList.toggle('open', open);
+    }
+
+    function submitBooking(sendWhatsApp) {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const date = document.getElementById('custDate').value;
+      if (!state.cart.length || !name || !phone || !date) {
+        alert('أدخل اسم العميل والجوال والتاريخ واختر منتجاً واحداً على الأقل.');
+        return;
+      }
+      const total = state.cart.reduce((s, i) => s + i.qty * i.price, 0);
+      const booking = { id: Date.now(), name, phone, date, total, status: 'جديد', items: [...state.cart] };
+      state.bookings.unshift(booking);
+      persist();
+      renderBookings();
+
+      if (sendWhatsApp) {
+        const lines = state.cart.map(i => `- ${i.name} (${i.qty})`).join('%0A');
+        const msg = `طلب حجز جديد - ${state.settings.name}%0Aالاسم: ${name}%0Aالجوال: ${phone}%0Aالتاريخ: ${date}%0Aالمنتجات:%0A${lines}%0Aالإجمالي: ${total} ر.س`;
+        window.open(`https://wa.me/${state.settings.whatsapp}?text=${msg}`, '_blank');
+      } else {
+        alert('تم تسجيل الحجز في لوحة المدير.');
+      }
+      state.cart = [];
+      renderCart();
+      toggleCart(false);
+    }
+
+    function openAdmin() {
+      const pin = prompt('أدخل رمز PIN للوحة المدير (الافتراضي 1234):');
+      if (pin !== state.settings.pin) {
+        alert('رمز الدخول غير صحيح.');
+        return;
+      }
+      state.adminUnlocked = true;
+      document.getElementById('adminSection').style.display = 'block';
+      renderProducts();
+      renderBookings();
+    }
+
+    function closeAdmin() {
+      state.adminUnlocked = false;
+      document.getElementById('adminSection').style.display = 'none';
+      renderProducts();
+    }
+
+    function addProduct() {
+      const name = document.getElementById('pName').value.trim();
+      const category = document.getElementById('pCat').value;
+      const price = Number(document.getElementById('pPrice').value);
+      const desc = document.getElementById('pDesc').value.trim() || 'متاح للتأجير اليومي.';
+      if (!name || !price) return alert('أدخل اسم المنتج والسعر.');
+      state.products.unshift({ id: Date.now(), name, category, price, available: true, desc });
+      persist();
+      renderProducts();
+      document.getElementById('pName').value = '';
+      document.getElementById('pPrice').value = '';
+      document.getElementById('pDesc').value = '';
+    }
+
+    function toggleAvail(id) {
+      const p = state.products.find(x => x.id === id);
+      if (p) p.available = !p.available;
+      persist();
+      renderProducts();
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(x => x.id !== id);
+      persist();
+      renderProducts();
+    }
+
+    function renderBookings() {
+      const body = document.getElementById('bookingsBody');
+      body.innerHTML = state.bookings.map(b => `
+        <tr>
+          <td>${b.name}</td>
+          <td>${b.phone}</td>
+          <td>${b.date}</td>
+          <td>${b.total} ر.س</td>
+          <td>${b.status}</td>
+          <td><button class="btn-outline" onclick="confirmBooking(${b.id})">تأكيد</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function confirmBooking(id) {
+      const b = state.bookings.find(x => x.id === id);
+      if (b) b.status = 'مؤكد';
+      persist();
+      renderBookings();
+    }
+
+    applySettingsUI();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
